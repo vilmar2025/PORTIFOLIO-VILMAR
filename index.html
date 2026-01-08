@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vilmar Pereira | Full Stack Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & VARIÁVEIS --- */
+        :root {
+            --bg-color: #0d1117; 
+            --card-bg: #161b22;
+            --text-main: #c9d1d9;
+            --accent-color: #58a6ff; 
+            --accent-secondary: #238636; 
+            --code-comment: #8b949e;
+            --font-code: 'Fira Code', monospace;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(13, 17, 23, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .logo {
+            font-family: var(--font-code);
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        nav ul { display: flex; gap: 20px; }
+        nav a:hover { color: var(--accent-color); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10%;
+        }
+
+        .hero h3 {
+            color: var(--accent-color);
+            font-family: var(--font-code);
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: var(--code-comment);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background-color: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 4px;
+            font-family: var(--font-code);
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: rgba(88, 166, 255, 0.1);
+            box-shadow: 0 0 15px rgba(88, 166, 255, 0.3);
+        }
+
+        /* --- SOBRE & SKILLS --- */
+        section { padding: 80px 10%; }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 200px;
+            height: 1px;
+            background: #30363d;
+            margin-left: 20px;
+        }
+
+        .section-title span { color: var(--accent-color); font-family: var(--font-code); margin-right: 10px; }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* --- NOVA ESTILIZAÇÃO DA FOTO --- */
+        .about-img-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-frame {
+            position: relative;
+            width: 250px; /* Tamanho da foto */
+            height: 250px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, var(--accent-color), transparent);
+            animation: float 4s ease-in-out infinite; /* Animação de flutuação */
+            transition: 0.5s;
+        }
+
+        .img-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-color);
+        }
+
+        .img-frame:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 30px rgba(88, 166, 255, 0.4);
+        }
+
+        /* Animação de Flutuar */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: var(--card-bg);
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            border: 1px solid #30363d;
+        }
+
+        /* --- PROJETOS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            border: 1px solid #30363d;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-family: var(--font-code);
+            color: var(--code-comment);
+            border-top: 1px solid #30363d;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; text-align: center; }
+            .img-frame { width: 200px; height: 200px; margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">&lt;Vilmar.Dev /&gt;</div>
+        <nav>
+            <ul>
+                <li><a href="#sobre"><span>01.</span> Sobre</a></li>
+                <li><a href="#projetos"><span>02.</span> Projetos</a></li>
+                <li><a href="#contato"><span>03.</span> Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h3>Olá, meu nome é</h3>
+        <h1>Vilmar Filho.</h1>
+        <h2 style="color: var(--accent-color);">Full Stack Developer & Tech Enthusiast</h2>
+        <p style="max-width: 500px; margin-top: 20px;">
+            Desenvolvedor focado em soluções modernas para Web e Mobile. 
+            Especialista em transformar hardware e dados em experiências digitais.
+        </p>
+        <a href="#projetos"><button class="btn">Confira meu trabalho</button></a>
+    </section>
+
+    <section id="sobre">
+        <h2 class="section-title"><span>01.</span> Sobre Mim</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    Olá! Sou o Vilmar, técnico de enfermagem e estudante de Ciências da Computação. Minha paixão é unir o mundo real com o digital.
+                </p>
+                <br>
+                <p>
+                    Recentemente, desenvolvi um sistema que conecta smartphones a veículos via <strong>OBD2/Bluetooth</strong>, permitindo leitura de telemetria em tempo real. Adoro desafios que envolvem lógica, hardware e performance.
+                </p>
+                
+                <div class="skills-container" style="margin-top: 20px;">
+                    <p style="margin-bottom: 10px; font-family: var(--font-code); color: var(--accent-color);">Stack Principal:</p>
+                    <span class="skill-tag">React Native</span>
+                    <span class="skill-tag">JavaScript (ES6+)</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">SQL / NoSQL</span>
+                    <span class="skill-tag">Bluetooth Low Energy</span>
+                </div>
+            </div>
+
+            <div class="about-img-container">
+                <div class="img-frame">
+                    <img src="foto.jpeg" alt="Vilmar Filho">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos">
+        <h2 class="section-title"><span>02.</span> Projetos em Destaque</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div style="color: var(--accent-color); margin-bottom: 15px;">🚗 OBD2 Mobile App</div>
+                <h4>Telemetria Automotiva</h4>
+                <p>App desenvolvido em React Native para leitura de sensores via Bluetooth (Gasolina, Arrefecimento, RPM).</p>
+                <div style="font-size: 0.8rem; font-family: var(--font-code);">React Native • BLE • OBD2</div>
+            </div>
+
+            <div class="project-card">
+                <div style="color: var(--accent-color); margin-bottom: 15px;">🏥 Nursing Score App</div>
+                <h4>Gestão de Saúde</h4>
+                <p>Cálculo automático de NEWS score e registro de sinais vitais para técnicos de enfermagem.</p>
+                <div style="font-size: 0.8rem; font-family: var(--font-code);">Node.js • React • SQL</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" style="text-align: center;">
+        <h2 class="section-title" style="justify-content: center;"><span>03.</span> Contato</h2>
+        <h1 style="color: #fff; margin-bottom: 20px;">Vamos conversar?</h1>
+        <a href="https://www.linkedin.com/in/vilmar-filho-38a00235a/" target="_blank">
+            <button class="btn">Acessar LinkedIn</button>
+        </a>
+    </section>
+
+    <footer>
+        <p>Vilmar Pereira de Souza Filho © 2026</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">Desenvolvido com Foco e Tecnologia 🚀</p>
+    </footer>
+
+</body>
+</html>
