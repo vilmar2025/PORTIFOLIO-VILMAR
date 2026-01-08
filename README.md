@@ -1,7 +1,3 @@
-Com certeza, Senhor VILMAR. Como este é o README do seu Portfólio, ele deve servir como o seu cartão de visitas no GitHub, explicando quem você é e o que os visitantes encontrarão no seu código.
-
-Aqui está um modelo profissional e organizado:
-
 🚀 Meu Portfólio Pessoal - Vilmar Filho
 Bem-vindo ao repositório do meu portfólio! Este projeto foi desenvolvido para centralizar minha trajetória profissional, meus projetos de software e as tecnologias que domino durante minha transição de carreira da área da saúde para a tecnologia..
 
